@@ -2,18 +2,20 @@
 
 Generative **line-art autostereograms** (Magic Eye style) from live 3D models, in the browser.
 
-**Try it:** [popcornhax.github.io/stringscope](https://popcornhax.github.io/stringscope/)
+**Try it:** [arthaxllc.github.io/stringscope](https://arthaxllc.github.io/stringscope/)
 
 The 3D shape is hidden in a drawing made only of vector strokes: scribbles, strings, contours, rings and weaves. There is no random-dot noise and no bitmap texture. Models can be rotated, moved and animated in real time. The line design is deterministic: from frame to frame, only the strokes near the object bend. The rest of the design stays put.
 
 It's plain HTML, CSS and JavaScript modules with no build step and no dependencies to install. three.js is vendored in `vendor/three`, so it runs offline.
+
+**Status:** version 1.0.0 (from `package.json`). Every push to `main` redeploys the live site through GitHub Actions (see [Build and deploy](#build-and-deploy)).
 
 ## Run it locally
 
 You need [Node.js](https://nodejs.org/) 20 or newer, only for the tiny static server and the tests.
 
 ```bash
-git clone https://github.com/popcornhax/stringscope.git
+git clone https://github.com/arthaxllc/stringscope.git
 cd stringscope
 npm start            # or: node server.js 5178
 # open http://localhost:5178
@@ -138,6 +140,12 @@ js/palettes.js, js/rng.js   colors, seeded PRNG
 tools/make-samples.js       regenerates samples/gear.stl, samples/star.obj
 tools/build-site.js         assembles the static site in _site/ for GitHub Pages
 vendor/three/               three.js r170 (MIT) + used addons
+sw.js, manifest.webmanifest service worker and web app manifest (offline install)
+icons/                      app icons
+samples/                    sample STL/OBJ models
+tests/engine.test.js        engine tests (npm test)
+server.js, start.command    local static server and macOS double-click launcher
+.github/workflows/pages.yml GitHub Pages deploy
 ```
 
 ## Contributing
