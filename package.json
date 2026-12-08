@@ -8,8 +8,8 @@
     "start": "node server.js",
     "start:lan": "node server.js --lan",
     "test": "node --test tests/*.test.js",
-    "build": "node tools/build-site.js",
-    "preview": "npm run build && node server.js --root _site"
+    "build": "node tools/build-site.js publish",
+    "preview": "npm run build && node server.js --root publish"
   },
   "license": "MIT",
   "homepage": "https://popcornhax.github.io/stringscope/",
