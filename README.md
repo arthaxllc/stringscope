@@ -96,13 +96,13 @@ The tests use Node's built-in test runner on the DOM-free engine. They check:
 ## Build and deploy
 
 ```bash
-npm run build        # copies the site's files into _site/
-npm run preview      # builds, then serves _site/ at http://localhost:5178
+npm run build        # copies the site's files into publish/
+npm run preview      # builds, then serves publish/ at http://localhost:5178
 ```
 
-There's no bundler: `tools/build-site.js` copies only the files the app loads (`index.html`, `css/`, `js/`, `icons/`, `vendor/`, `samples/`, the manifest and service worker) into `_site/`. Every path in the app is relative, so the output works from any base path, including a GitHub Pages project URL such as `/stringscope/`.
+There's no bundler: `tools/build-site.js` copies an explicit allowlist of the files the app loads into `publish/` and checks that the output contains exactly those files. Repository files such as documentation, tests, build scripts and configuration are excluded. Every path in the app is relative, so the output works from any base path, including a GitHub Pages project URL such as `/stringscope/`.
 
-`.github/workflows/pages.yml` deploys `_site/` to GitHub Pages on every push to `main` (or when run by hand). To host your own fork, set **Settings → Pages → Source** to **GitHub Actions**.
+`.github/workflows/pages.yml` uploads `publish/` as the Pages artifact. Pull requests build and upload the artifact for review without deploying it; pushes to `main` (or a manual workflow run) deploy it to GitHub Pages. To host your own fork, set **Settings → Pages → Source** to **GitHub Actions**.
 
 ## Phones and tablets
 
@@ -138,7 +138,7 @@ js/compute.js, js/worker.js engine in a Web Worker, frame hand-off
 js/bridges.js               bridges any remaining string gaps
 js/palettes.js, js/rng.js   colors, seeded PRNG
 tools/make-samples.js       regenerates samples/gear.stl, samples/star.obj
-tools/build-site.js         assembles the static site in _site/ for GitHub Pages
+tools/build-site.js         assembles the static site in publish/ for GitHub Pages
 vendor/three/               three.js r170 (MIT) + used addons
 sw.js, manifest.webmanifest service worker and web app manifest (offline install)
 icons/                      app icons
