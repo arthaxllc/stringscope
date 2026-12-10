@@ -6,7 +6,7 @@ Generative **line-art autostereograms** (Magic Eye style) from live 3D models, i
 
 The 3D shape is hidden in a drawing made only of vector strokes: scribbles, strings, contours, rings and weaves. There is no random-dot noise and no bitmap texture. Models can be rotated, moved and animated in real time. The line design is deterministic: from frame to frame, only the strokes near the object bend. The rest of the design stays put.
 
-It's plain HTML, CSS and JavaScript modules with no build step and no dependencies to install. three.js is vendored in `vendor/three`, so it runs offline.
+It's plain HTML, CSS and JavaScript modules with no compile or bundle step and no dependencies to install (`npm run build` only copies the public files for GitHub Pages). three.js is vendored in `vendor/three`, so it runs offline.
 
 **Status:** version 1.0.0 (from `package.json`). Every push to `main` redeploys the live site through GitHub Actions (see [Build and deploy](#build-and-deploy)).
 
